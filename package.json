@@ -1,0 +1,20 @@
+{
+  "name": "topbrains-microfrontends",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run build:home && concurrently -k \"npm run watch:home\" \"npm run preview:home\" \"npm run dev:shell\"",
+    "build": "npm run build:home && npm run build:shell",
+    "build:home": "npm run build --workspace @topbrains/home",
+    "build:shell": "npm run build --workspace @topbrains/shell",
+    "watch:home": "npm run build:watch --workspace @topbrains/home",
+    "preview:home": "npm run preview --workspace @topbrains/home",
+    "dev:shell": "npm run dev --workspace @topbrains/shell"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
